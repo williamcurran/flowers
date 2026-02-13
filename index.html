@@ -6,9 +6,10 @@
   <title>Here are your flowers!</title>
   <style>
     :root{
-      --bg1:#ffe6f2;
+      --bg1:#ffe0f0;
       --bg2:#fff7fb;
-      --ink:#2b2b2b;
+      --card: rgba(255,255,255,.78);
+      --ink:#1f1f1f;
     }
     *{box-sizing:border-box}
     body{
@@ -16,48 +17,47 @@
       min-height:100vh;
       display:grid;
       place-items:center;
-      background: radial-gradient(1200px 800px at 20% 10%, var(--bg2), var(--bg1));
+      background:
+        radial-gradient(1000px 700px at 15% 10%, var(--bg2), var(--bg1));
       font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
       color:var(--ink);
     }
     .card{
-      width:min(900px, 94vw);
-      background: rgba(255,255,255,.75);
+      width:min(980px, 94vw);
+      background: var(--card);
       border: 2px solid rgba(0,0,0,.08);
-      border-radius: 28px;
+      border-radius: 30px;
       padding: clamp(18px, 3vw, 34px);
-      box-shadow: 0 20px 60px rgba(0,0,0,.10);
-      backdrop-filter: blur(6px);
+      box-shadow: 0 18px 70px rgba(0,0,0,.12);
+      backdrop-filter: blur(8px);
     }
     h1{
-      margin: 0 0 14px 0;
-      font-size: clamp(34px, 5vw, 56px);
+      margin: 0 0 10px 0;
+      font-size: clamp(38px, 5.2vw, 62px);
       letter-spacing: -0.02em;
       text-align:center;
     }
     .sub{
-      margin: 0 0 22px 0;
+      margin: 0 0 20px 0;
       text-align:center;
       font-size: clamp(14px, 2vw, 18px);
-      opacity:.8;
+      opacity:.85;
     }
-    .art-wrap{
-      display:grid;
-      place-items:center;
-      border-radius: 22px;
+    .frame{
+      border-radius: 24px;
       background: rgba(255,255,255,.55);
-      border: 1px dashed rgba(0,0,0,.15);
+      border: 1px solid rgba(0,0,0,.08);
       padding: clamp(10px, 2vw, 18px);
       overflow:hidden;
     }
     svg{
-      width: min(820px, 92vw);
-      height: auto;
-      max-height: 70vh;
+      width: min(900px, 92vw);
+      height:auto;
       display:block;
+      margin: 0 auto;
     }
     .footer{
-      margin-top: 14px;
+      margin-top: 12px;
       text-align:center;
       font-size: 13px;
       opacity:.65;
@@ -67,143 +67,256 @@
 <body>
   <main class="card">
     <h1>Here are your flowers!</h1>
-    <p class="sub">A little hand-drawn bouquet 🌸</p>
+    <p class="sub">A ridiculously fancy bouquet 🌸🌹🌼</p>
 
-    <div class="art-wrap" aria-label="Hand-drawn flowers illustration">
-      <!-- Hand-drawn style bouquet (inline SVG) -->
-      <svg viewBox="0 0 980 640" role="img" aria-label="Hand drawn orchids and roses bouquet">
+    <div class="frame">
+      <svg viewBox="0 0 1100 720" role="img" aria-label="Extravagant bouquet of flowers">
         <defs>
-          <filter id="wobble" x="-10%" y="-10%" width="120%" height="120%">
-            <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="3" result="noise"/>
-            <feDisplacementMap in="SourceGraphic" in2="noise" scale="1.2" xChannelSelector="R" yChannelSelector="G"/>
+          <filter id="softShadow" x="-20%" y="-20%" width="140%" height="140%">
+            <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="rgba(0,0,0,.18)"/>
           </filter>
 
-          <linearGradient id="stemGrad" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stop-color="#2f7f4f"/>
-            <stop offset="1" stop-color="#1f5c39"/>
+          <linearGradient id="paperWrap" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#fff6fb"/>
+            <stop offset="1" stop-color="#ffd8ea"/>
           </linearGradient>
 
-          <linearGradient id="petalPink" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stop-color="#ffd1e8"/>
-            <stop offset="1" stop-color="#ff7fbe"/>
+          <linearGradient id="stem" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#3aa66b"/>
+            <stop offset="1" stop-color="#1f6a42"/>
           </linearGradient>
 
-          <linearGradient id="petalRose" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stop-color="#ffb3c6"/>
-            <stop offset="1" stop-color="#ff4d7d"/>
+          <linearGradient id="leaf" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#6fe39b"/>
+            <stop offset="1" stop-color="#2a9a60"/>
           </linearGradient>
 
-          <linearGradient id="petalOrchid" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stop-color="#f4d6ff"/>
-            <stop offset="1" stop-color="#b15cff"/>
-          </linearGradient>
+          <radialGradient id="roseRed" cx="40%" cy="40%" r="70%">
+            <stop offset="0" stop-color="#ffb3c2"/>
+            <stop offset=".55" stop-color="#ff4d7d"/>
+            <stop offset="1" stop-color="#c10f46"/>
+          </radialGradient>
+
+          <radialGradient id="rosePink" cx="40%" cy="35%" r="75%">
+            <stop offset="0" stop-color="#ffe0f0"/>
+            <stop offset=".55" stop-color="#ff7fbe"/>
+            <stop offset="1" stop-color="#cc2f7f"/>
+          </radialGradient>
+
+          <radialGradient id="tulip" cx="50%" cy="35%" r="75%">
+            <stop offset="0" stop-color="#ffd7a8"/>
+            <stop offset=".6" stop-color="#ff8a3d"/>
+            <stop offset="1" stop-color="#d94a10"/>
+          </radialGradient>
+
+          <radialGradient id="orchid" cx="40%" cy="35%" r="80%">
+            <stop offset="0" stop-color="#f4d8ff"/>
+            <stop offset=".55" stop-color="#b15cff"/>
+            <stop offset="1" stop-color="#6a22d8"/>
+          </radialGradient>
+
+          <radialGradient id="daisy" cx="50%" cy="40%" r="70%">
+            <stop offset="0" stop-color="#fffdf5"/>
+            <stop offset="1" stop-color="#ffe59b"/>
+          </radialGradient>
 
           <style>
-            .ink{ fill:none; stroke:#2b2b2b; stroke-width:4.2; stroke-linecap:round; stroke-linejoin:round; }
-            .soft{ stroke:#2b2b2b; stroke-width:3.2; stroke-linecap:round; stroke-linejoin:round; }
+            .ink{ stroke:#1f1f1f; stroke-width:5; stroke-linecap:round; stroke-linejoin:round; }
+            .thin{ stroke:#1f1f1f; stroke-width:3.2; stroke-linecap:round; stroke-linejoin:round; }
           </style>
         </defs>
 
-        <g filter="url(#wobble)">
-          <!-- paper shadow-ish base -->
-          <path d="M120,540 C240,610 740,610 860,540 C840,610 180,620 120,540 Z"
-                fill="rgba(0,0,0,.06)"/>
+        <!-- ground shadow -->
+        <ellipse cx="550" cy="650" rx="360" ry="55" fill="rgba(0,0,0,.08)"/>
 
-          <!-- stems -->
-          <path class="ink" d="M490 520 C470 470, 420 410, 380 330" stroke="url(#stemGrad)"/>
-          <path class="ink" d="M490 520 C520 460, 560 420, 600 340" stroke="url(#stemGrad)"/>
-          <path class="ink" d="M490 520 C480 450, 500 380, 520 310" stroke="url(#stemGrad)"/>
-          <path class="ink" d="M490 520 C440 470, 360 430, 310 360" stroke="url(#stemGrad)"/>
-          <path class="ink" d="M490 520 C540 470, 640 430, 690 360" stroke="url(#stemGrad)"/>
+        <!-- bouquet wrap -->
+        <g filter="url(#softShadow)">
+          <path d="M275 620
+                   C305 520, 360 470, 430 430
+                   C490 400, 610 400, 670 430
+                   C740 470, 795 520, 825 620
+                   C745 650, 635 670, 550 670
+                   C465 670, 355 650, 275 620 Z"
+                fill="url(#paperWrap)" class="ink"/>
 
-          <!-- leaves -->
-          <path d="M430 430 C390 420, 360 395, 345 360 C385 355, 425 380, 450 410 Z"
-                fill="#64b86f" opacity=".85" class="soft"/>
-          <path d="M560 430 C600 420, 630 395, 645 360 C605 355, 565 380, 540 410 Z"
-                fill="#64b86f" opacity=".85" class="soft"/>
-          <path d="M470 400 C430 390, 405 360, 398 330 C438 328, 468 355, 490 382 Z"
-                fill="#5aa965" opacity=".85" class="soft"/>
-          <path d="M510 400 C550 390, 575 360, 582 330 C542 328, 512 355, 490 382 Z"
-                fill="#5aa965" opacity=".85" class="soft"/>
+          <path d="M295 610
+                   C360 630, 455 645, 550 645
+                   C645 645, 740 630, 805 610"
+                fill="none" class="thin" opacity=".55"/>
 
-          <!-- ROSE (left) -->
-          <g transform="translate(250 240) rotate(-8)">
-            <path d="M120 150
-                     C80 110, 95 70, 130 55
-                     C155 20, 215 25, 235 60
-                     C275 75, 290 120, 255 150
-                     C230 180, 160 190, 120 150 Z"
-                  fill="url(#petalRose)" opacity=".95" class="ink"/>
-            <!-- swirl center -->
-            <path class="ink" d="M175 140
-                                 C150 125, 155 95, 182 92
-                                 C210 90, 220 120, 200 135
-                                 C188 143, 178 145, 175 140 Z"/>
-            <path class="soft" d="M150 120 C170 110, 200 112, 220 128" opacity=".9"/>
-            <path class="soft" d="M145 100 C165 85, 210 86, 235 110" opacity=".7"/>
-          </g>
-
-          <!-- ROSE (right) -->
-          <g transform="translate(620 245) rotate(10)">
-            <path d="M120 150
-                     C80 110, 95 70, 130 55
-                     C155 20, 215 25, 235 60
-                     C275 75, 290 120, 255 150
-                     C230 180, 160 190, 120 150 Z"
-                  fill="url(#petalPink)" opacity=".95" class="ink"/>
-            <path class="ink" d="M175 140
-                                 C150 125, 155 95, 182 92
-                                 C210 90, 220 120, 200 135
-                                 C188 143, 178 145, 175 140 Z"/>
-            <path class="soft" d="M150 120 C170 110, 200 112, 220 128" opacity=".9"/>
-            <path class="soft" d="M145 100 C165 85, 210 86, 235 110" opacity=".7"/>
-          </g>
-
-          <!-- ORCHID (center top) -->
-          <g transform="translate(385 95)">
-            <!-- petals -->
-            <path d="M110 170 C60 150, 50 95, 85 70 C115 40, 165 55, 170 95 C175 135, 140 178, 110 170 Z"
-                  fill="url(#petalOrchid)" opacity=".92" class="ink"/>
-            <path d="M230 170 C280 150, 290 95, 255 70 C225 40, 175 55, 170 95 C165 135, 200 178, 230 170 Z"
-                  fill="url(#petalOrchid)" opacity=".92" class="ink"/>
-            <path d="M170 205 C140 230, 120 270, 160 292 C190 310, 230 280, 220 250 C212 225, 190 195, 170 205 Z"
-                  fill="url(#petalPink)" opacity=".92" class="ink"/>
-
-            <!-- top sepal -->
-            <path d="M170 55 C140 35, 120 10, 155 5 C190 0, 215 25, 200 55 C190 72, 178 62, 170 55 Z"
-                  fill="#f7e5ff" opacity=".95" class="ink"/>
-
-            <!-- center lip details -->
-            <path class="ink" d="M160 175 C165 155, 175 145, 185 150 C205 160, 205 182, 190 195 C178 205, 165 198, 160 175 Z"/>
-            <path class="soft" d="M150 165 C165 160, 178 160, 195 170" opacity=".8"/>
-            <circle cx="175" cy="175" r="8" fill="#ffd1e8" class="soft"/>
-          </g>
-
-          <!-- filler small blossoms -->
-          <g opacity=".95">
-            <g transform="translate(380 255) rotate(-15)">
-              <path d="M70 80 C40 65, 40 35, 65 25 C85 10, 110 22, 115 45 C120 70, 95 92, 70 80 Z"
-                    fill="url(#petalPink)" class="soft"/>
-              <path class="soft" d="M60 52 C75 45, 90 45, 105 58" opacity=".8"/>
-              <circle cx="82" cy="55" r="6" fill="#fff" class="soft"/>
-            </g>
-            <g transform="translate(520 260) rotate(12)">
-              <path d="M70 80 C40 65, 40 35, 65 25 C85 10, 110 22, 115 45 C120 70, 95 92, 70 80 Z"
-                    fill="url(#petalRose)" class="soft"/>
-              <path class="soft" d="M60 52 C75 45, 90 45, 105 58" opacity=".8"/>
-              <circle cx="82" cy="55" r="6" fill="#fff" class="soft"/>
-            </g>
-          </g>
-
-          <!-- ribbon bow -->
-          <g transform="translate(420 470)">
-            <path d="M70 35 C40 10, 10 10, 5 35 C0 60, 30 65, 70 45 Z" fill="#ff6fb3" class="ink"/>
-            <path d="M170 35 C200 10, 230 10, 235 35 C240 60, 210 65, 170 45 Z" fill="#ff6fb3" class="ink"/>
-            <path d="M95 30 C110 15, 130 15, 145 30 C130 55, 110 55, 95 30 Z" fill="#ff8cc4" class="ink"/>
-            <path class="soft" d="M70 35 C95 40, 115 42, 145 30" opacity=".6"/>
-            <path class="soft" d="M170 35 C145 40, 125 42, 95 30" opacity=".6"/>
+          <!-- ribbon -->
+          <g transform="translate(395 565)">
+            <path d="M70 35 C35 5, 0 10, 6 42 C12 70, 42 75, 78 55 Z"
+                  fill="#ff4fb4" class="ink"/>
+            <path d="M240 35 C275 5, 310 10, 304 42 C298 70, 268 75, 232 55 Z"
+                  fill="#ff4fb4" class="ink"/>
+            <path d="M120 28 C145 6, 171 6, 196 28 C174 62, 144 62, 120 28 Z"
+                  fill="#ff86cc" class="ink"/>
+            <path d="M150 52 C130 80, 118 110, 130 140 C152 130, 170 95, 182 60 Z"
+                  fill="#ff5fbc" class="thin"/>
+            <path d="M170 52 C190 80, 202 110, 190 140 C168 130, 150 95, 138 60 Z"
+                  fill="#ff5fbc" class="thin"/>
           </g>
         </g>
+
+        <!-- stems cluster -->
+        <g opacity=".98">
+          <path d="M550 560 C520 510, 470 450, 420 360" fill="none" stroke="url(#stem)" stroke-width="10" stroke-linecap="round"/>
+          <path d="M550 560 C580 510, 635 450, 700 355" fill="none" stroke="url(#stem)" stroke-width="10" stroke-linecap="round"/>
+          <path d="M550 560 C545 505, 555 440, 565 360" fill="none" stroke="url(#stem)" stroke-width="10" stroke-linecap="round"/>
+          <path d="M550 560 C500 520, 410 470, 330 395" fill="none" stroke="url(#stem)" stroke-width="10" stroke-linecap="round"/>
+          <path d="M550 560 C600 520, 690 470, 770 395" fill="none" stroke="url(#stem)" stroke-width="10" stroke-linecap="round"/>
+        </g>
+
+        <!-- leaves (big + clear) -->
+        <g>
+          <path d="M430 455 C360 448, 320 415, 300 360 C370 350, 435 390, 468 430 Z"
+                fill="url(#leaf)" class="thin" opacity=".95"/>
+          <path d="M670 455 C740 448, 780 415, 800 360 C730 350, 665 390, 632 430 Z"
+                fill="url(#leaf)" class="thin" opacity=".95"/>
+          <path d="M520 455 C465 440, 430 400, 418 345 C475 342, 520 385, 545 430 Z"
+                fill="url(#leaf)" class="thin" opacity=".9"/>
+          <path d="M580 455 C635 440, 670 400, 682 345 C625 342, 580 385, 555 430 Z"
+                fill="url(#leaf)" class="thin" opacity=".9"/>
+
+          <path d="M370 420 C330 415, 295 392, 280 360" fill="none" class="thin" opacity=".35"/>
+          <path d="M730 420 C770 415, 805 392, 820 360" fill="none" class="thin" opacity=".35"/>
+        </g>
+
+        <!-- FLOWERS (big, distinct, obvious) -->
+        <!-- Rose left (red) -->
+        <g transform="translate(250 215) rotate(-10)">
+          <path d="M135 210
+                   C80 170, 78 95, 120 70
+                   C150 20, 235 25, 260 80
+                   C310 105, 315 175, 275 210
+                   C245 238, 165 245, 135 210 Z"
+                fill="url(#roseRed)" class="ink"/>
+          <path d="M195 195
+                   C165 178, 170 135, 205 128
+                   C245 120, 265 165, 235 190
+                   C220 202, 206 205, 195 195 Z"
+                fill="none" class="ink"/>
+          <path d="M150 155 C180 130, 235 132, 265 165" fill="none" class="thin" opacity=".85"/>
+          <path d="M140 120 C175 90, 250 98, 285 140" fill="none" class="thin" opacity=".55"/>
+          <path d="M165 230 C190 240, 230 240, 255 230" fill="none" class="thin" opacity=".55"/>
+        </g>
+
+        <!-- Rose right (pink) -->
+        <g transform="translate(690 225) rotate(12)">
+          <path d="M135 210
+                   C80 170, 78 95, 120 70
+                   C150 20, 235 25, 260 80
+                   C310 105, 315 175, 275 210
+                   C245 238, 165 245, 135 210 Z"
+                fill="url(#rosePink)" class="ink"/>
+          <path d="M195 195
+                   C165 178, 170 135, 205 128
+                   C245 120, 265 165, 235 190
+                   C220 202, 206 205, 195 195 Z"
+                fill="none" class="ink"/>
+          <path d="M150 155 C180 130, 235 132, 265 165" fill="none" class="thin" opacity=".85"/>
+          <path d="M140 120 C175 90, 250 98, 285 140" fill="none" class="thin" opacity=".55"/>
+          <path d="M165 230 C190 240, 230 240, 255 230" fill="none" class="thin" opacity=".55"/>
+        </g>
+
+        <!-- Orchid center (purple) -->
+        <g transform="translate(420 80)">
+          <!-- left petal -->
+          <path d="M170 260
+                   C105 245, 85 165, 130 120
+                   C175 70, 245 95, 250 165
+                   C255 225, 215 272, 170 260 Z"
+                fill="url(#orchid)" class="ink" opacity=".96"/>
+          <!-- right petal -->
+          <path d="M340 260
+                   C405 245, 425 165, 380 120
+                   C335 70, 265 95, 260 165
+                   C255 225, 295 272, 340 260 Z"
+                fill="url(#orchid)" class="ink" opacity=".96"/>
+          <!-- top sepal -->
+          <path d="M255 105
+                   C220 80, 205 40, 250 35
+                   C300 30, 320 75, 290 110
+                   C275 125, 265 118, 255 105 Z"
+                fill="#f7e5ff" class="ink" opacity=".95"/>
+          <!-- bottom petal -->
+          <path d="M260 285
+                   C220 320, 200 380, 250 400
+                   C300 420, 355 380, 335 335
+                   C315 295, 285 265, 260 285 Z"
+                fill="#ffd1e8" class="ink" opacity=".95"/>
+          <!-- center lip -->
+          <path d="M240 245
+                   C245 210, 270 195, 295 205
+                   C330 220, 330 260, 300 285
+                   C275 305, 248 285, 240 245 Z"
+                fill="#fff" class="ink" opacity=".9"/>
+          <circle cx="285" cy="245" r="10" fill="#ff86cc" class="thin"/>
+          <path d="M250 235 C270 225, 300 228, 320 245" fill="none" class="thin" opacity=".7"/>
+        </g>
+
+        <!-- Tulips (orange + coral) -->
+        <g transform="translate(350 280) rotate(-8)">
+          <path d="M110 160
+                   C90 110, 120 60, 160 55
+                   C190 10, 245 35, 250 90
+                   C270 110, 270 150, 235 170
+                   C205 190, 140 190, 110 160 Z"
+                fill="url(#tulip)" class="ink" opacity=".95"/>
+          <path d="M160 55 C165 90, 160 125, 150 165" fill="none" class="thin" opacity=".7"/>
+          <path d="M205 62 C200 95, 195 125, 185 165" fill="none" class="thin" opacity=".55"/>
+        </g>
+
+        <g transform="translate(560 290) rotate(10)">
+          <path d="M110 160
+                   C90 110, 120 60, 160 55
+                   C190 10, 245 35, 250 90
+                   C270 110, 270 150, 235 170
+                   C205 190, 140 190, 110 160 Z"
+                fill="#ff6f7d" class="ink" opacity=".92"/>
+          <path d="M160 55 C165 90, 160 125, 150 165" fill="none" class="thin" opacity=".7"/>
+          <path d="M205 62 C200 95, 195 125, 185 165" fill="none" class="thin" opacity=".55"/>
+        </g>
+
+        <!-- Daisies (very obvious) -->
+        <g transform="translate(250 320) rotate(6)">
+          <!-- petals -->
+          <g fill="#fff" class="thin" opacity=".98">
+            <ellipse cx="120" cy="95" rx="28" ry="60" transform="rotate(-20 120 95)"/>
+            <ellipse cx="120" cy="95" rx="28" ry="60" transform="rotate(20 120 95)"/>
+            <ellipse cx="120" cy="95" rx="28" ry="60" transform="rotate(60 120 95)"/>
+            <ellipse cx="120" cy="95" rx="28" ry="60" transform="rotate(100 120 95)"/>
+            <ellipse cx="120" cy="95" rx="28" ry="60" transform="rotate(140 120 95)"/>
+          </g>
+          <circle cx="120" cy="95" r="32" fill="url(#daisy)" class="ink"/>
+          <circle cx="120" cy="95" r="10" fill="#ffbf2f" class="thin"/>
+        </g>
+
+        <g transform="translate(820 325) rotate(-6)">
+          <g fill="#fff" class="thin" opacity=".98">
+            <ellipse cx="120" cy="95" rx="28" ry="60" transform="rotate(-20 120 95)"/>
+            <ellipse cx="120" cy="95" rx="28" ry="60" transform="rotate(20 120 95)"/>
+            <ellipse cx="120" cy="95" rx="28" ry="60" transform="rotate(60 120 95)"/>
+            <ellipse cx="120" cy="95" rx="28" ry="60" transform="rotate(100 120 95)"/>
+            <ellipse cx="120" cy="95" rx="28" ry="60" transform="rotate(140 120 95)"/>
+          </g>
+          <circle cx="120" cy="95" r="32" fill="url(#daisy)" class="ink"/>
+          <circle cx="120" cy="95" r="10" fill="#ffbf2f" class="thin"/>
+        </g>
+
+        <!-- sparkle accents -->
+        <g opacity=".9">
+          <path d="M120 120 L135 145 L160 150 L135 160 L125 185 L120 160 L95 150 L120 145 Z"
+                fill="#fff" class="thin"/>
+          <path d="M980 160 L992 180 L1015 185 L992 195 L985 218 L980 195 L958 185 L980 180 Z"
+                fill="#fff" class="thin"/>
+          <path d="M920 70 L930 88 L950 92 L930 102 L925 120 L920 102 L900 92 L920 88 Z"
+                fill="#fff" class="thin" opacity=".85"/>
+          <path d="M200 70 L210 88 L230 92 L210 102 L205 120 L200 102 L180 92 L200 88 Z"
+                fill="#fff" class="thin" opacity=".85"/>
+        </g>
+
       </svg>
     </div>
 
